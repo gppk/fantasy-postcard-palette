@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fantasy Postcard Palette</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <!-- ColorThief (palette extraction) -->
+    <script src="https://unpkg.com/colorthief@2.4.0/dist/color-thief.umd.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Fantasy Postcard Palette</h1>
+      <div class="controls">
+        <input id="prompt" type="text" placeholder="Custom art prompt (optional)" />
+        <button id="generateBtn">Generate New Card</button>
+        <button id="downloadBtn" disabled>Download PNG</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="card" class="card">
+        <div class="palette" id="palette"></div>
+        <img id="art" alt="Generated fantasy art" crossorigin="anonymous" />
+        <div class="frame"></div>
+      </div>
+      <div id="status" class="status">Ready.</div>
+    </main>
+
+    <canvas id="exportCanvas" width="1365" height="1024" style="display:none;"></canvas>
+
+    <footer>
+      <p>Each refresh (or click) creates a unique card. Nothing is stored server‑side.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
