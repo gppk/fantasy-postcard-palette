@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 :root {
-  --card-w: 1024px;
-  --card-h: 768px;
+  --card-w: 1536px;
+  --card-h: 1024px;
   --palette-w: 110px;
   --frame-radius: 22px;
   --shadow: 0 8px 30px rgba(0,0,0,0.35);

@@ -2,7 +2,7 @@
 const artEl = document.getElementById('art');
 const paletteEl = document.getElementById('palette');
 const statusEl = document.getElementById('status');
-const promptInput = document.getElementById('prompt');
+const promptInput = null;
 const generateBtn = document.getElementById('generateBtn');
 const downloadBtn = document.getElementById('downloadBtn');
 const exportCanvas = document.getElementById('exportCanvas');
@@ -13,7 +13,7 @@ async function generateCard() {
     downloadBtn.disabled = true;
     paletteEl.innerHTML = '';
 
-    const qs = promptInput.value ? `?prompt=${encodeURIComponent(promptInput.value)}` : '';
+    const qs = ''; // no custom prompt;
     const res = await fetch(`/api/card${qs}`);
     if (!res.ok) {
       throw new Error(`Server error ${res.status}`);
@@ -133,7 +133,20 @@ async function composeExport(colors){
     res();
   });
   // draw the art stretched to canvas
-  ctx.drawImage(artEl, 0, 0, W, H);
+  // ctx.drawImage(artEl, 0, 0, W, H);
+  function drawCover(ctx, img, W, H) {
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  const scale = Math.max(W / iw, H / ih);
+  const tw = iw * scale;
+  const th = ih * scale;
+  const x = (W - tw) / 2;
+  const y = (H - th) / 2;
+  ctx.drawImage(img, x, y, tw, th);
+}
+
+// ...
+drawCover(ctx, artEl, W, H);
 
   // draw swatches column
   const padding = 28;
